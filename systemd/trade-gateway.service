@@ -1,0 +1,18 @@
+[Unit]
+Description=trade-gateway (quote service)
+After=network-online.target
+# Crash-loop guard: more than 5 starts in 60 s and systemd gives up
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+User=tradegw
+Group=tradegw
+EnvironmentFile=/etc/trade-gateway/trade-gateway.env
+ExecStart=/opt/trade-gateway/bin/start.sh
+Restart=on-failure
+RestartSec=3
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
